@@ -12,6 +12,7 @@
      demo:'https://...' and/or code:'https://github.com/...' links.
    ===================================================================== */
 window.SITE={
+ careerStart:'2018-06',   // first job (year-month): years of experience on the site are counted from this
  resumeUrl:'https://drive.google.com/drive/folders/1F3OSM--NB4j9tcDJS7rce2H9XrrIjCSU?usp=drive_link',
  work:[
  {t:'Wind farm digital twin + remote assist',d:'Turbine parameters update from IoT data, with a remote-assist channel between an expert and the field engineer.',k:['Unity','IoT','Remote assist'],w:'Happiest Minds',c:'twin',v:'SzXO6pOo1iQ',f:'twin',g:'#0a7c8c,#063b46'},

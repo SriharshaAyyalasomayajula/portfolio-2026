@@ -85,7 +85,7 @@ nav .navcta[hidden]{display:none}
 <div class="cap" id="top">
 <div class="role">Unity · XR · Digital twins · OpenUSD</div>
 <h1>I build real-time 3D that runs <span>real operations</span>.</h1>
-<p class="hsub">I'm Sriharsha. 8+ years shipping enterprise AR/VR, WebGL and industrial visualization, from Meta Quest training to wind farm digital twins.</p>
+<p class="hsub">I'm Sriharsha. <span class="yrs">8+</span> years shipping enterprise AR/VR, WebGL and industrial visualization, from Meta Quest training to wind farm digital twins.</p>
 <div class="cta"><a class="btn p" href="#work">See my work</a><a class="btn resume-link" href="#contact">Download resume</a></div>
 </div>
 <div class="cap off"><div class="role">Digital twins</div><h2>One asset, mirrored in data.</h2><p class="hsub">A wind turbine becomes a live model: every part linked to the sensor that measures it.</p></div>
@@ -128,7 +128,7 @@ nav .navcta[hidden]{display:none}
 <div class="plate"><span class="rv"></span>
 <div class="ph"><strong>A.K. Sriharsha · Real-time 3D engineer</strong><span>In service since Jun 2018</span></div>
 <dl>
-<dt>Rated experience</dt><dd><em>8+ years</em> Unity, AR, VR</dd>
+<dt>Rated experience</dt><dd><em><span class="yrs">8+</span> years</em> Unity, AR, VR</dd>
 <dt>Lead capacity</dt><dd>Team of 6 · <em>7</em> enterprise projects</dd>
 <dt>Build optimization</dt><dd>WebGL <em>210 → 40 MB</em></dd>
 <dt>Load time</dt><dd><em>3 min → 15 s</em></dd>
@@ -323,7 +323,10 @@ const icons={
  face:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M18 26c0-10 6-16 14-16s14 6 14 16v8c0 10-6 20-14 20s-14-10-14-20z"/><path d="M25 30h3M36 30h3M26 42c4 3 8 3 12 0"/><path d="M52 24c3 4 3 12 0 16M58 20c5 7 5 17 0 24"/></svg>',
  ad:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><rect x="8" y="12" width="48" height="32" rx="4"/><path d="M20 54h24M32 44v10"/><path d="M8 28c8-10 40-10 48 0" stroke-dasharray="4 4"/><circle cx="32" cy="28" r="5"/></svg>'
 };
-const {work,filters,lab,skills,jobs,resumeUrl}=window.SITE;
+const {work,filters,lab,skills,jobs,resumeUrl,careerStart}=window.SITE;
+/* experience is worked out from careerStart, so it goes up by itself every June */
+{const [y,m]=(careerStart||'2018-06').split('-').map(Number),n=new Date(),mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m),yrs=Math.floor(mo/12);
+ if(yrs>0)document.querySelectorAll('.yrs').forEach(e=>e.textContent=yrs+(mo%12?'+':''))}
 
 /* ---------- render sections ---------- */
 const wg=document.getElementById('workGrid'),fl=document.getElementById('filters');
